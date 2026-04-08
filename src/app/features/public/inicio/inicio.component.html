@@ -1,0 +1,62 @@
+<div class="inicio-wrapper">
+
+  <!-- HERO -->
+  <section class="hero" *ngIf="juegoHero">
+    <div class="hero-bg" [style.backgroundImage]="'url(' + juegoHero.portada + ')'"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Juego destacado</span>
+      <h1 class="hero-title">{{ juegoHero.nombre }}</h1>
+      <p class="hero-desc">{{ juegoHero.descripcion }}</p>
+      <div class="hero-meta">
+        <span class="hero-genero">{{ juegoHero.genero }}</span>
+        <span class="hero-score" [style.color]="getColor(juegoHero)">
+          {{ getEtiqueta(juegoHero) }} · {{ getPorcentaje(juegoHero) }}%
+        </span>
+      </div>
+      <div class="hero-actions">
+        <a [routerLink]="['/juegos', juegoHero.id]" class="btn-primary">Ver reseñas</a>
+        <a routerLink="/juegos" class="btn-ghost">Explorar catálogo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTACADOS -->
+  <section class="destacados-section">
+    <div class="section-header">
+      <h2 class="section-title">Más juegos</h2>
+      <a routerLink="/juegos" class="ver-todos">Ver todos →</a>
+    </div>
+
+    <div class="cards-grid">
+      @for (juego of destacados; track juego.id) {
+        <a [routerLink]="['/juegos', juego.id]" class="game-card">
+          <div class="card-img-wrapper">
+            <img [src]="juego.portada" [alt]="juego.nombre" class="card-img" />
+            <div class="card-img-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">{{ juego.nombre }}</h3>
+            <span class="card-genero">{{ juego.genero }}</span>
+            <div class="card-score">
+              <span class="score-dot" [style.background]="getColor(juego)"></span>
+              <span class="score-label" [style.color]="getColor(juego)">{{ getEtiqueta(juego) }}</span>
+              <span class="score-pct">{{ getPorcentaje(juego) }}%</span>
+            </div>
+            <p class="card-resenas">{{ juego.resenas.length }} reseña{{ juego.resenas.length !== 1 ? 's' : '' }}</p>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-box">
+      <h2 class="cta-title">¿Quieres dejar tu reseña?</h2>
+      <p class="cta-sub">Crea una cuenta como reseñador y comparte tu opinión con la comunidad.</p>
+      <a routerLink="/auth/registro" class="btn-primary">Crear cuenta</a>
+    </div>
+  </section>
+
+</div>

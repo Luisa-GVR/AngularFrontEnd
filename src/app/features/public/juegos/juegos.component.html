@@ -1,0 +1,83 @@
+<div class="juegos-wrapper">
+
+  <!-- ENCABEZADO -->
+  <div class="page-header">
+    <div class="header-text">
+      <h1 class="page-title">Catálogo de juegos</h1>
+      <p class="page-sub">{{ juegosFiltrados.length }} juego{{ juegosFiltrados.length !== 1 ? 's' : '' }} disponibles</p>
+    </div>
+
+    <!-- Buscador -->
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+        <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar juego..."
+        (input)="onFiltro($event)"
+      />
+    </div>
+  </div>
+
+  <!-- FILTROS POR GÉNERO -->
+  <div class="filtros">
+    @for (genero of generos; track genero) {
+      <button
+        class="filtro-btn"
+        [class.active]="generoActivo === genero"
+        (click)="setGenero(genero)"
+      >
+        {{ genero }}
+      </button>
+    }
+  </div>
+
+  <!-- GRID DE JUEGOS -->
+
+    @if (juegosFiltrados.length > 0) {
+    <div class="juegos-grid">
+        @for (juego of juegosFiltrados; track juego.id) {
+        <a [routerLink]="['/juegos', juego.id]" class="juego-card">
+
+        <div class="card-cover">
+          <img [src]="juego.portada" [alt]="juego.nombre" />
+          <div class="cover-gradient"></div>
+          <span class="card-genero-badge">{{ juego.genero }}</span>
+        </div>
+
+        <div class="card-info">
+          <h2 class="card-nombre">{{ juego.nombre }}</h2>
+          <p class="card-dev">{{ juego.desarrollador }}</p>
+          <p class="card-desc">{{ juego.descripcion }}</p>
+
+          <div class="card-footer">
+            <div class="score-row">
+              <div class="score-bar-bg">
+                <div
+                  class="score-bar-fill"
+                  [style.width.%]="getPorcentaje(juego)"
+                  [style.background]="getColor(juego)"
+                ></div>
+              </div>
+              <span class="score-text" [style.color]="getColor(juego)">
+                {{ getEtiqueta(juego) }} · {{ getPorcentaje(juego) }}%
+              </span>
+            </div>
+            <span class="resenas-count">{{ juego.resenas.length }} reseña{{ juego.resenas.length !== 1 ? 's' : '' }}</span>
+          </div>
+        </div>
+
+      </a>
+        }
+    </div>
+    } @else {
+    <div class="vacio">
+        <p>No se encontraron juegos con ese filtro.</p>
+    </div>
+    }
+
+
+</div>

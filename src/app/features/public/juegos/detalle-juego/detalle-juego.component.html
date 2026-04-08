@@ -1,0 +1,118 @@
+<div class="detalle-wrapper" *ngIf="juego; else notFound">
+
+  <!-- HERO DEL JUEGO -->
+  <div class="game-hero">
+    <div class="game-hero-bg" [style.backgroundImage]="'url(' + juego.portada + ')'"></div>
+    <div class="game-hero-overlay"></div>
+    <div class="game-hero-content">
+      <a routerLink="/juegos" class="back-link">← Volver al catálogo</a>
+      <h1 class="game-title">{{ juego.nombre }}</h1>
+      <div class="game-meta-row">
+        <span class="meta-badge">{{ juego.genero }}</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-dev">{{ juego.desarrollador }}</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-fecha">{{ formatFecha(juego.fechaLanzamiento) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUERPO -->
+  <div class="game-body">
+
+    <!-- COLUMNA PRINCIPAL -->
+    <div class="main-col">
+      <img [src]="juego.portada" [alt]="juego.nombre" class="cover-img" />
+      <p class="game-desc">{{ juego.descripcion }}</p>
+
+      <!-- SCORE RESUMEN -->
+      <div class="score-resumen">
+        <div class="score-big">
+          <span class="score-pct-big" [style.color]="color">{{ porcentaje }}%</span>
+          <span class="score-label-big" [style.color]="color">{{ etiqueta }}</span>
+        </div>
+        <div class="score-bars">
+          <div class="bar-row">
+            <span class="bar-icon positivo">👍</span>
+            <div class="bar-bg">
+              <div class="bar-fill positivo-fill" [style.width.%]="porcentaje"></div>
+            </div>
+            <span class="bar-count">{{ positivas }}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-icon negativo">👎</span>
+            <div class="bar-bg">
+              <div class="bar-fill negativo-fill" [style.width.%]="100 - porcentaje"></div>
+            </div>
+            <span class="bar-count">{{ negativas }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA RESEÑAS -->
+    <div class="resenas-col">
+
+      <div class="resenas-header">
+        <h2 class="resenas-title">Reseñas de usuarios</h2>
+        <div class="resenas-filtros">
+          <button class="rfiltro-btn" [class.active]="filtroResenas === 'todas'"     (click)="setFiltro('todas')">Todas ({{ juego.resenas.length }})</button>
+          <button class="rfiltro-btn pos" [class.active]="filtroResenas === 'positivas'" (click)="setFiltro('positivas')">👍 {{ positivas }}</button>
+          <button class="rfiltro-btn neg" [class.active]="filtroResenas === 'negativas'" (click)="setFiltro('negativas')">👎 {{ negativas }}</button>
+        </div>
+      </div>
+
+      <!-- TARJETAS DE RESEÑA -->
+      @for (resena of resenasFiltradas; track resena.id) {
+        <div class="resena-card" [class.positiva]="resena.recomendado" [class.negativa]="!resena.recomendado">
+
+          <!-- Indicador lateral -->
+          <div class="resena-indicator" [class.ind-pos]="resena.recomendado" [class.ind-neg]="!resena.recomendado"></div>
+
+          <div class="resena-body">
+
+            <!-- Header de la reseña: usuario -->
+            <div class="resena-user-row">
+              <img [src]="resena.usuario.avatar" [alt]="resena.usuario.nombre" class="user-avatar" />
+              <div class="user-info">
+                <span class="user-nombre">{{ resena.usuario.nombre }}</span>
+                <span class="user-resenas">{{ resena.usuario.totalResenas }} reseñas</span>
+              </div>
+              <div class="resena-verdict" [class.verdict-pos]="resena.recomendado" [class.verdict-neg]="!resena.recomendado">
+                <span class="verdict-icon">{{ resena.recomendado ? '👍' : '👎' }}</span>
+                <span class="verdict-text">{{ resena.recomendado ? 'Recomendado' : 'No recomendado' }}</span>
+              </div>
+            </div>
+
+            <!-- Comentario -->
+            <p class="resena-comentario">{{ resena.comentario }}</p>
+
+            <!-- Footer -->
+            <div class="resena-footer">
+              <span class="resena-fecha">{{ formatFecha(resena.fecha) }}</span>
+              <span class="resena-utiles">
+                <svg viewBox="0 0 16 16" fill="currentColor" width="13" height="13">
+                  <path d="M8 1a.5.5 0 0 1 .45.28l1.94 3.93 4.34.63a.5.5 0 0 1 .28.85l-3.14 3.06.74 4.32a.5.5 0 0 1-.73.53L8 12.35l-3.88 2.04a.5.5 0 0 1-.73-.53l.74-4.32L.99 6.69a.5.5 0 0 1 .28-.85l4.34-.63L7.55 1.28A.5.5 0 0 1 8 1z"/>
+                </svg>
+                {{ resena.utilesCount }} personas encontraron esto útil
+              </span>
+            </div>
+
+          </div>
+        </div>
+      }
+
+      @if (resenasFiltradas.length === 0) {
+        <div class="no-resenas">No hay reseñas en esta categoría.</div>
+      }
+
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <h2>Juego no encontrado</h2>
+    <a routerLink="/juegos" class="back-link">← Volver al catálogo</a>
+  </div>
+</ng-template>
